@@ -1,34 +1,21 @@
-"""In-memory P0 mapping study only. No Replay export or kernel invocation."""
+import argparse
+import gzip
+import json
+import math
+import zipfile
+from collections import Counter
+from copy import deepcopy
 
-import json, gzip
-from pathlib import Path
-from collections import Counter, defaultdict
 from p0_verify import decode, length, require
 from validate import validate
 
 
-def check_signature(s):
-    flags = set()
-    for k, r, p in s["constraints"]:
-        sig = "".join(
-            sorted(
-                s["types"][i] if slot == "entityId" else "P" for i, slot in r.values()
-            )
-        )
-        if any(slot == "centerId" for _, slot in r.values()):
-            flags.add("center")
-        if k in ("HORIZONTAL", "VERTICAL") and sig == "PP":
-            flags.add("two_points")
-        if k == "COINCIDENT" and sig in ("LL", "LP"):
-            flags.add("support")
-    return flags
-
-
-def trial(s, z, project=False):
+def trial(s, z):
     objects = []
     constraints = []
     refs = {}
     ends = {}
+    links = []
 
     def add(t, **args):
         idx = len(objects)
@@ -39,10 +26,16 @@ def trial(s, z, project=False):
         if t == "L":
             u = refs[i, "startPointId"] = add("Point2D", loc=a[:2])
             v = refs[i, "endPointId"] = add("Point2D", loc=a[2:])
-            g = add("Segment2D", points=[u, v])
+            dx, dy = a[2] - a[0], a[3] - a[1]
+            norm = math.hypot(dx, dy)
+            require(norm > 0, "zero length")
+            g = add("Line2D", loc=a[:2], dir=[dx / norm, dy / norm])
+            links.extend(("Incidence2D", [x, g]) for x in (u, v))
             ends[g] = [u, v]
         elif t == "C":
+            center = refs[i, "centerId"] = add("Point2D", loc=a[:2])
             g = add("Circle2D", cen=a[:2], rad=a[2])
+            links.append(("Concentricity2D", [center, g]))
         else:
             g = add("Point2D", loc=a)
         refs[i, "entityId"] = g
@@ -51,17 +44,12 @@ def trial(s, z, project=False):
         ix = list(a.values())
         extra = {}
         if k == "COINCIDENT":
-            require(
-                all(objects[i]["type"] in ("Point2D", "Circle2D") for i in ix),
-                "support",
-            )
             ix.sort(key=lambda i: objects[i]["type"] != "Point2D")
             t = "Incidence2D"
         elif k in ("HORIZONTAL", "VERTICAL"):
             if len(ix) == 1:
                 t = "Horizontality2D" if k == "HORIZONTAL" else "Verticality2D"
             else:
-                require(project, "two_points")
                 t = "DirectionDistance2D"
                 extra = dict(
                     value=0.0, direction=[0.0, 1.0] if k == "HORIZONTAL" else [1.0, 0.0]
@@ -102,18 +90,27 @@ def trial(s, z, project=False):
                 **extra,
             )
         )
+    for t, ix in links:
+        constraints.append(
+            dict(
+                type=t,
+                arguments=ix,
+                id=len(objects) + len(constraints) + 1,
+                solveMethodStatus="Unknown",
+            )
+        )
     snap = dict(
         objects=objects,
         constraints=constraints,
-        LinearTolerance=1e-7,
-        AngularTolerance=1e-7,
+        LinearTolerance=1e-8,
+        AngularTolerance=1e-11,
         variables=[],
         equations=[],
     )
-    return dict(Replay="Solve", Input=snap, Output=snap, Result="Unknown")
+    return dict(Replay="Solve", Input=snap, Output=deepcopy(snap), Result="Unknown")
 
 
-def measure(snap):
+def measure(snap, scaled=False):
     # Recompute residuals strictly from serialized array indices.
     objects = snap["objects"]
 
@@ -124,9 +121,8 @@ def measure(snap):
 
     def vector(i):
         a = objects[i]
-        require(a["type"] == "Segment2D", "segment")
-        x, y = map(point, a["points"])
-        return y - x
+        require(a["type"] == "Line2D", "line")
+        return complex(*a["dir"])
 
     def radius(i):
         a = objects[i]
@@ -137,12 +133,29 @@ def measure(snap):
         t = c["type"]
         idx = c["arguments"]
         u = idx[0]
-        if t == "Incidence2D":
-            e = (
-                abs(point(u) - point(idx[1]))
-                if objects[idx[1]]["type"] == "Point2D"
-                else abs(point(u) - complex(*objects[idx[1]]["cen"])) - radius(idx[1])
-            )
+        if t == "Concentricity2D":
+            e = abs(point(u) - complex(*objects[idx[1]]["cen"]))
+        elif t == "Incidence2D":
+            v = idx[1]
+            b = objects[v]
+            if b["type"] == "Line2D":
+                d = complex(*objects[u]["loc"]) - complex(*b["loc"])
+                e = abs((d.conjugate() * vector(v)).imag)
+                if objects[u]["type"] == "Line2D":
+                    yield (
+                        max(
+                            e / snap["LinearTolerance"],
+                            abs((vector(u).conjugate() * vector(v)).imag)
+                            / snap["AngularTolerance"],
+                        )
+                        if scaled
+                        else max(e, abs((vector(u).conjugate() * vector(v)).imag))
+                    )
+                    continue
+            elif b["type"] == "Circle2D":
+                e = abs(point(u) - complex(*b["cen"])) - radius(v)
+            else:
+                e = abs(point(u) - point(v))
         elif t == "Distance2D":
             e = abs(point(u) - point(idx[1])) - c["value"]
         elif t == "DirectionDistance2D":
@@ -167,112 +180,77 @@ def measure(snap):
             e = v.imag if t == "Parallelism2D" else v.real
         else:
             raise ValueError(t)
-        yield abs(e)
+        angular = t in (
+            "Horizontality2D",
+            "Verticality2D",
+            "Parallelism2D",
+            "Perpendicularity2D",
+        )
+        yield abs(e) / (
+            snap["AngularTolerance" if angular else "LinearTolerance"] if scaled else 1
+        )
 
 
-def audit():
-    stats = defaultdict(Counter)
-    first = []
-    with gzip.open("data/p0.jsonl.gz", "rt") as file:
-        for row in map(json.loads, file):
-            if not row["cases"]:
-                continue
-            s = row["source"]
-            flags = check_signature(s)
-            group = (
-                "direct"
-                if not flags
-                else "projection_trial"
-                if flags == {"two_points"}
-                else "hold"
-            )
-            labels = ["all"]
-            if (
-                len(s["types"]) >= 10
-                and s["components"] == 1
-                and len(s["constraints"]) >= 11
-            ):
-                labels.append("focused")
-            for label in labels:
-                count = stats[label]
-                count["sources"] += 1
-                count["sources_" + group] += 1
-                count.update(flags)
-            if group != "hold":
-                ref = trial(s, s["reference"], True)
-                require(max(measure(ref["Input"])) <= 1e-7, "reference")
-            for case in row["cases"]:
-                for label in labels:
-                    if label == "focused" and case["target"] is None:
-                        continue
-                    stats[label]["cases_" + group] += 1
-                    stats[label]["total"] += 1
-                    if group == "direct" and case["target"] is not None:
-                        stats[label]["single_target"] += 1
-                if group == "hold":
-                    continue
-                replay = json.loads(
-                    json.dumps(trial(s, case["initial"], True), allow_nan=False)
-                )
-                validate(replay)
-                require(
-                    replay["Input"]["constraints"] == ref["Input"]["constraints"],
-                    "dimension drift",
-                )
-                errors = list(measure(replay["Input"]))
-                raw = [i for i, v in enumerate(errors) if v > 1e-7]
-                if raw != case["violations"]:
-                    stats["native_violation_drift"][group] += 1
-                if max(errors) < 1e-5:
-                    stats["native_gap_loss"][group] += 1
-                if raw == case["violations"] and max(errors) >= 1e-5:
-                    stats["native_accepted"][group] += 1
-                errors = [
-                    v * 2 if op[0] == "DIAMETER" else v
-                    for v, op in zip(errors, s["constraints"])
-                ]
-                require(
-                    [i for i, v in enumerate(errors) if v > 1e-7] == case["violations"],
-                    "violation drift",
-                )
-                if max(errors) < 1e-5:
-                    stats["threshold"][group] += 1
-    with gzip.open("data/smoke.jsonl.gz", "rt") as f:
+def export(source, out):
+    stats = Counter()
+    with (
+        gzip.open(source, "rt") as f,
+        zipfile.ZipFile(out, "x", compression=zipfile.ZIP_DEFLATED) as archive,
+    ):
+        index = []
         for row in map(json.loads, f):
             s = row["source"]
-            flags = check_signature(s)
-            group = (
-                "direct"
-                if not flags
-                else "projection_trial"
-                if flags == {"two_points"}
-                else "hold"
-            )
-            stats["smoke"][group] += 1
-            if group == "direct":
-                first.append(s["id"])
-    for name in ("focused", "smoke"):
-        with gzip.open("data/" + name + ".jsonl.gz", "rt") as f:
-            for row in map(json.loads, f):
-                s = row["source"]
-                c = row["case"]
-                flags = check_signature(s)
-                if flags - {"two_points"}:
-                    continue
-                errs = list(measure(trial(s, c["initial"], True)["Input"]))
-                if (
-                    max(errs) >= 1e-5
-                    and [i for i, v in enumerate(errs) if v > 1e-7] == c["violations"]
-                ):
-                    stats[name][
-                        "accepted_projection" if flags else "accepted_direct"
-                    ] += 1
-    result = dict(counts=stats, direct_smoke=first)
-    Path("reports/replay_preflight.json").write_text(
-        json.dumps(result, indent=2, sort_keys=True)
-    )
-    print(result)
+            n = len(s["constraints"])
+            cases = row["cases"] if "cases" in row else [row["case"]]
+            if not cases:
+                continue
+            ref = trial(s, s["reference"])["Input"]
+            ok = max(measure(ref, True)) <= 1
+            stats["source_rows"] += 1
+            stats["reference_pass"] += ok
+            for c in cases:
+                raw = json.dumps(
+                    trial(s, c["initial"]), allow_nan=False, separators=(",", ":")
+                )
+                d = json.loads(raw)
+                validate(d)
+                snap = d["Input"]
+                require(
+                    snap == d["Output"] and snap["constraints"] == ref["constraints"],
+                    "snapshot drift",
+                )
+                errors = list(measure(snap, True))
+                require(max(errors[n:], default=0) <= 1, "link drift")
+                bad = [i for i, v in enumerate(errors[:n]) if v > 1]
+                clean = ok and bad == c["violations"] and bool(bad)
+                stats["total"] += 1
+                stats["clean"] += clean
+                stats["initial_violated"] += bool(bad)
+                stats["same_set"] += bad == c["violations"]
+                stats["single_target_clean"] += clean and c["target"] is not None
+                name = f"{'clean' if clean else 'review'}/{stats['total']:05d}.replay"
+                archive.writestr(name, raw)
+                index.append(
+                    json.dumps(
+                        dict(
+                            file=name,
+                            source=s["id"],
+                            method=c["method"],
+                            target=c["target"],
+                            reference_pass=ok,
+                            expected=c["violations"],
+                            observed=bad,
+                            source_constraints=n,
+                        )
+                    )
+                )
+        archive.writestr("index.jsonl", "\n".join(index) + "\n")
+        archive.writestr("summary.json", json.dumps(stats, indent=2))
+    print(json.dumps(stats, indent=2))
 
 
 if __name__ == "__main__":
-    audit()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("source")
+    parser.add_argument("out")
+    export(**vars(parser.parse_args()))
