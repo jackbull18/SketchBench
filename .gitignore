@@ -7,3 +7,5 @@ engines.json
 *.replay3d
 *.zip
 *.log
+
+*.tar.zst

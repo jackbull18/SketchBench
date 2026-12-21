@@ -1,5 +1,7 @@
 # SketchBench
 
+[全库分片转换](FULL.md) · [全库入口](full_replay.py)
+
 [完整管线与分阶段复现](WORKFLOW.md) · [统一入口](pipeline.py)
 
 [P0 到 2D Replay 转换与预检](REPLAY_PREFLIGHT.md)
