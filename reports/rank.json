@@ -1,0 +1,17 @@
+{
+  "assessed": 1341,
+  "connected": 1208,
+  "connected_dependent": 49,
+  "connected_large_pool": 58,
+  "connected_pool": 1273,
+  "dependent_rows": 57,
+  "higher_off_solution_0": 19,
+  "higher_off_solution_1": 1,
+  "higher_off_solution_3": 36,
+  "m_gt_n": 1,
+  "nullity_gt_three": 769,
+  "pool": 1440,
+  "row_deficit_despite_m_le_n": 56,
+  "stable": 1341,
+  "unreferenced_entities": 36
+}

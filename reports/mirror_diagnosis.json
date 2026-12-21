@@ -1,0 +1,220 @@
+[
+  {
+    "axes": [
+      2,
+      86
+    ],
+    "axis_groups": [
+      80,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "canonical": {
+      "fail_fit": 88,
+      "pass_fit": 225
+    },
+    "comparable": 313,
+    "constraints": 536,
+    "duplicate": true,
+    "entities": 255,
+    "external": true,
+    "max_error": 0.7502022416000328,
+    "min_error": 0.3767088570953608,
+    "mismatch": {
+      "P": 88
+    },
+    "ordinal": 244,
+    "shard": 11,
+    "slots": {
+      "Line:endPointId/Line:endPointId": 44,
+      "Line:startPointId/Line:startPointId": 44
+    },
+    "suppressed": false,
+    "swap_fits": 0
+  },
+  {
+    "axes": [
+      19
+    ],
+    "axis_groups": [
+      19
+    ],
+    "canonical": {
+      "fail_fail": 19
+    },
+    "comparable": 19,
+    "constraints": 44,
+    "duplicate": false,
+    "entities": 15,
+    "external": true,
+    "max_error": 0.0020000000000000018,
+    "min_error": 0.00199999999999928,
+    "mismatch": {
+      "A": 2,
+      "L": 4,
+      "P": 13
+    },
+    "ordinal": 19,
+    "shard": 32,
+    "slots": {
+      "BTMSketchPoint/:entityId/BTMSketchPoint/:entityId": 1,
+      "Circle:endPointId/Circle:endPointId": 2,
+      "Circle:entityId/Circle:entityId": 2,
+      "Circle:startPointId/Circle:startPointId": 2,
+      "Line:endPointId/Line:endPointId": 4,
+      "Line:entityId/Line:entityId": 4,
+      "Line:startPointId/Line:startPointId": 4
+    },
+    "suppressed": false,
+    "swap_fits": 0
+  },
+  {
+    "axes": [
+      1
+    ],
+    "axis_groups": [
+      1
+    ],
+    "canonical": {
+      "fail_fail": 1,
+      "pass_fit": 8
+    },
+    "comparable": 9,
+    "constraints": 35,
+    "duplicate": false,
+    "entities": 10,
+    "external": true,
+    "max_error": 2.987498662629373e-05,
+    "min_error": 2.987498662629373e-05,
+    "mismatch": {
+      "P": 1
+    },
+    "ordinal": 79,
+    "shard": 50,
+    "slots": {
+      "Line:endPointId/Line:endPointId": 1
+    },
+    "suppressed": false,
+    "swap_fits": 1
+  },
+  {
+    "axes": [
+      1
+    ],
+    "axis_groups": [
+      1
+    ],
+    "canonical": {
+      "fail_fail": 1,
+      "pass_fit": 1
+    },
+    "comparable": 2,
+    "constraints": 19,
+    "duplicate": false,
+    "entities": 8,
+    "external": true,
+    "max_error": 0.03999999999998133,
+    "min_error": 0.03999999999998133,
+    "mismatch": {
+      "P": 1
+    },
+    "ordinal": 43,
+    "shard": 67,
+    "slots": {
+      "Circle:centerId/Circle:centerId": 1
+    },
+    "suppressed": false,
+    "swap_fits": 0
+  },
+  {
+    "axes": [
+      213
+    ],
+    "axis_groups": [
+      209,
+      1,
+      1,
+      1,
+      1
+    ],
+    "canonical": {
+      "fail_fit": 213,
+      "pass_fit": 116
+    },
+    "comparable": 329,
+    "constraints": 734,
+    "duplicate": true,
+    "entities": 403,
+    "external": true,
+    "max_error": 0.9006850515885866,
+    "min_error": 0.46546378767059393,
+    "mismatch": {
+      "P": 213
+    },
+    "ordinal": 129,
+    "shard": 94,
+    "slots": {
+      "Circle:endPointId/Circle:endPointId": 109,
+      "Circle:startPointId/Circle:startPointId": 104
+    },
+    "suppressed": false,
+    "swap_fits": 0
+  },
+  {
+    "axes": [
+      24
+    ],
+    "axis_groups": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "canonical": {
+      "fail_fit": 24,
+      "pass_fit": 179
+    },
+    "comparable": 203,
+    "constraints": 803,
+    "duplicate": true,
+    "entities": 539,
+    "external": false,
+    "max_error": 0.26688706033321696,
+    "min_error": 0.26688706033321685,
+    "mismatch": {
+      "P": 24
+    },
+    "ordinal": 169,
+    "shard": 108,
+    "slots": {
+      "Line:endPointId/Line:endPointId": 12,
+      "Line:startPointId/Line:startPointId": 12
+    },
+    "suppressed": false,
+    "swap_fits": 0
+  }
+]

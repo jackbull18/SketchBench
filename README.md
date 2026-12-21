@@ -1,5 +1,7 @@
 # SketchBench
 
+[原始构型残差、外部假设与秩分析](RESIDUALS.md) · [矩形对照实验](rectangle_probe.py)
+
 [引用与镜像轴复核](REFERENCES.md) · [专项统计](reports/references.json) · 运行 `python references.py` 复核原始分片。
 
 [中文评估报告](ASSESSMENT.md) · [全量索引](reports/population.json) · [原始分片抽样](reports/audit.json) · [分片明细](reports/shards.csv)

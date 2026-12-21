@@ -1,0 +1,62 @@
+{
+  "compatibility": {
+    "all_at_origin": 30,
+    "axis_local_pass": 22,
+    "axis_local_strong": 15,
+    "axis_no_local": 1,
+    "axis_possible": 53,
+    "common_axis": 412,
+    "far_apart": 2880,
+    "mixed_local_pass": 32,
+    "mixed_local_strong": 10,
+    "mixed_possible": 52,
+    "multiple_origin_tests": 2932,
+    "multiple_unique": 561,
+    "point_local_pass": 4345,
+    "point_local_strong": 3381,
+    "point_no_local": 325,
+    "point_possible": 5960
+  },
+  "complete_failures": [
+    {
+      "count": 51,
+      "entities": 22,
+      "failed": {
+        "DISTANCE": 1
+      },
+      "maximum": 0.0004391589212417611,
+      "ordinal": 81,
+      "shard": 2
+    },
+    {
+      "count": 12,
+      "entities": 4,
+      "failed": {
+        "LENGTH": 2
+      },
+      "maximum": 0.042711795604228955,
+      "ordinal": 200,
+      "shard": 7
+    },
+    {
+      "count": 24,
+      "entities": 9,
+      "failed": {
+        "TANGENT": 1
+      },
+      "maximum": 0.003,
+      "ordinal": 120,
+      "shard": 14
+    },
+    {
+      "count": 4,
+      "entities": 6,
+      "failed": {
+        "COINCIDENT": 4
+      },
+      "maximum": 0.9680185634700496,
+      "ordinal": 234,
+      "shard": 81
+    }
+  ]
+}
