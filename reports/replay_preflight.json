@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "all": {
+      "cases_direct": 40356,
+      "cases_hold": 5058,
+      "cases_projection_trial": 4325,
+      "center": 89,
+      "single_target": 8442,
+      "sources": 1340,
+      "sources_direct": 1107,
+      "sources_hold": 136,
+      "sources_projection_trial": 97,
+      "support": 50,
+      "total": 49739,
+      "two_points": 138
+    },
+    "focused": {
+      "accepted_direct": 181,
+      "accepted_projection": 492,
+      "cases_direct": 181,
+      "cases_hold": 445,
+      "cases_projection_trial": 492,
+      "center": 2,
+      "single_target": 181,
+      "sources": 40,
+      "sources_direct": 8,
+      "sources_hold": 14,
+      "sources_projection_trial": 18,
+      "support": 13,
+      "total": 1118,
+      "two_points": 26
+    },
+    "native_accepted": {
+      "direct": 40039,
+      "projection_trial": 4324
+    },
+    "native_gap_loss": {
+      "direct": 316
+    },
+    "native_violation_drift": {
+      "direct": 1,
+      "projection_trial": 1
+    },
+    "smoke": {
+      "accepted_direct": 8,
+      "accepted_projection": 18,
+      "direct": 8,
+      "hold": 14,
+      "projection_trial": 18
+    }
+  },
+  "direct_smoke": [
+    "052-019",
+    "058-023",
+    "079-014",
+    "102-036",
+    "105-075",
+    "002-204",
+    "028-100",
+    "110-163"
+  ]
+}

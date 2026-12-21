@@ -1,5 +1,7 @@
 # SketchBench
 
+[2D Replay 转换可行性与预检](REPLAY_PREFLIGHT.md)
+
 [P0 未求解案例生成与独立复核](P0.md) · [验收统计](reports/p0.json)
 
 [原始构型残差、外部假设与秩分析](RESIDUALS.md) · [矩形对照实验](rectangle_probe.py)
