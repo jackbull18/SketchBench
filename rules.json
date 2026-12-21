@@ -1,0 +1,134 @@
+{
+  "arity": {
+    "Fixation2D": 1,
+    "VariableFixation2D": 1,
+    "Incidence2D": 2,
+    "IncidenceToCenter2D": 2,
+    "Distance2D": 2,
+    "DirectionDistance2D": 2,
+    "ParallelDistance2D": 3,
+    "PerpendicularDistance2D": 3,
+    "Radius2D": 1,
+    "MajorRadius2D": 1,
+    "MinorRadius2D": 1,
+    "Rho2D": 1,
+    "Angle2D": 2,
+    "CurveLength2D": 3,
+    "ArcLength2D": 3,
+    "Tangency2D": 2,
+    "Perpendicularity2D": 2,
+    "Parallelism2D": 2,
+    "Concentricity2D": 2,
+    "Verticality2D": 1,
+    "Horizontality2D": 1,
+    "Symmetry2D": 3,
+    "MidPoint2D": 3,
+    "EqualDistance2D": 4,
+    "EqualRadius2D": 2,
+    "EqualCurvature2D": 2,
+    "EqualCurvatureDerivative2D": 2,
+    "EqualDirection2D": 2,
+    "EqualFirstDerivative2D": 2,
+    "EqualSecondDerivative2D": 2,
+    "EqualParameter2D": 1,
+    "Instance2D": 3,
+    "GridInstance2D": 3,
+    "Normal2D": 2,
+    "ContourOffset2D": 0,
+    "EqualRelativeTransform2D": 3
+  },
+  "fields": {
+    "Point2D": {
+      "loc": "[number, number]"
+    },
+    "Line2D": {
+      "loc": "[number, number]",
+      "dir": "[number, number]"
+    },
+    "Segment2D": {
+      "points": "[integer, integer]"
+    },
+    "Circle2D": {
+      "cen": "[number, number]",
+      "rad": "number"
+    },
+    "Spline2D": {
+      "degree": "integer",
+      "periodic": "boolean",
+      "knots": "array<number>",
+      "points": "array<integer>",
+      "weights": "array<number>"
+    },
+    "RigidSet2D": {
+      "cen": "[number, number]",
+      "rot": "number",
+      "arguments": "array<integer>"
+    },
+    "ScalableSet2D": {
+      "cen": "[number, number]",
+      "rot": "number",
+      "arguments": "array<integer>",
+      "scalable": "string",
+      "scale": "number"
+    },
+    "UniScalableSet2D": {
+      "cen": "[number, number]",
+      "rot": "number",
+      "arguments": "array<integer>",
+      "scalable": "string",
+      "scale": "number"
+    },
+    "BiScalableSet2D": {
+      "cen": "[number, number]",
+      "rot": "number",
+      "arguments": "array<integer>",
+      "scalable": "string",
+      "scale": "number"
+    },
+    "Conic2D": {
+      "rho": "number",
+      "points": "[integer, integer, integer]"
+    },
+    "Ellipse2D": {
+      "cen": "[number, number]",
+      "dir": "[number, number]",
+      "maj": "number",
+      "min": "number"
+    },
+    "Pattern2D": {
+      "arguments": "[integer]",
+      "value": "number"
+    },
+    "GridPattern2D": {
+      "arguments": "[integer, integer]",
+      "values": "[number, number]"
+    },
+    "Offset2D": {
+      "arguments": "[integer]",
+      "value": "number",
+      "offsetOrientation": "string"
+    },
+    "CallbackCurve2D": {
+      "dir": "[number, number]",
+      "cen": "[number, number]",
+      "callbackType": "string",
+      "descriptors": "array<Descriptor>"
+    },
+    "CopyCurve2D": {
+      "arguments": "[integer]",
+      "translation": "[number, number]",
+      "rotation": "number"
+    },
+    "EvaluatedCurve2D": {
+      "dir": "[number, number]",
+      "cen": "[number, number]",
+      "x": "string",
+      "y": "string"
+    },
+    "RelativeTransform2D": {
+      "relativeTransformRotationAngle": "number",
+      "relativeTransformTranslationX": "number",
+      "relativeTransformTranslationY": "number"
+    }
+  }
+}

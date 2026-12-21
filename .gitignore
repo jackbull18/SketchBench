@@ -2,3 +2,8 @@ data/
 run*/
 __pycache__/
 engines.json
+
+*.replay
+*.replay3d
+*.zip
+*.log
