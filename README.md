@@ -1,5 +1,7 @@
 # SketchBench
 
+[引用与镜像轴复核](REFERENCES.md) · [专项统计](reports/references.json) · 运行 `python references.py` 复核原始分片。
+
 [中文评估报告](ASSESSMENT.md) · [全量索引](reports/population.json) · [原始分片抽样](reports/audit.json) · [分片明细](reports/shards.csv)
 
 基于 PrincetonLIPS/SketchGraphs 的二维几何约束数据评估。上游以 Git 子模块固定，原始数据单独缓存。Python 3.12、curl，建议 3 GB 可用磁盘和 4 GB 以上可用内存。命令在仓库根目录执行。
