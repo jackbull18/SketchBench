@@ -1,0 +1,25 @@
+{
+  "distinct_exact_inputs": 49708,
+  "focused": {
+    "COINCIDENT": 575,
+    "DIAMETER": 4,
+    "EQUAL": 5,
+    "HORIZONTAL": 143,
+    "LENGTH": 96,
+    "MIDPOINT": 24,
+    "PARALLEL": 98,
+    "PERPENDICULAR": 88,
+    "VERTICAL": 85
+  },
+  "smoke": {
+    "COINCIDENT": 5,
+    "DIAMETER": 2,
+    "EQUAL": 3,
+    "HORIZONTAL": 5,
+    "LENGTH": 5,
+    "MIDPOINT": 5,
+    "PARALLEL": 5,
+    "PERPENDICULAR": 5,
+    "VERTICAL": 5
+  }
+}

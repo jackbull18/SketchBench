@@ -1,0 +1,97 @@
+{
+  "attempts": 51801,
+  "largest_skips": [
+    [
+      "COINCIDENT",
+      "069-136",
+      22
+    ],
+    [
+      "MIDPOINT",
+      "104-015",
+      8
+    ],
+    [
+      "PARALLEL",
+      "104-015",
+      8
+    ],
+    [
+      "MIDPOINT",
+      "019-135",
+      6
+    ],
+    [
+      "PARALLEL",
+      "019-135",
+      6
+    ],
+    [
+      "MIDPOINT",
+      "094-069",
+      6
+    ],
+    [
+      "PARALLEL",
+      "094-069",
+      6
+    ],
+    [
+      "MIDPOINT",
+      "071-033",
+      4
+    ]
+  ],
+  "max_reference": 7.082875952413303e-14,
+  "max_retained": 2.1463781862962605e-09,
+  "methods": {
+    "dimension": {
+      "attempts": 1249,
+      "connected": 1086,
+      "corrected": 86,
+      "large_connected": 100,
+      "multi_constraint": 1091,
+      "one_violation": 1243,
+      "others_at_least_10": 363,
+      "others_at_least_50": 0,
+      "others_at_least_99": 0,
+      "sources": 628,
+      "verified": 1243
+    },
+    "global": {
+      "attempts": 20100,
+      "connected": 17438,
+      "large_connected": 596,
+      "multi_constraint": 16663,
+      "one_violation": 2671,
+      "sources": 1340,
+      "verified": 19319
+    },
+    "incremental": {
+      "attempts": 10352,
+      "connected": 8425,
+      "corrected": 1811,
+      "large_connected": 1018,
+      "multi_constraint": 10020,
+      "one_violation": 10078,
+      "others_at_least_10": 3661,
+      "others_at_least_50": 164,
+      "others_at_least_99": 0,
+      "sources": 1168,
+      "verified": 10078
+    },
+    "local": {
+      "attempts": 20100,
+      "connected": 17277,
+      "large_connected": 575,
+      "multi_constraint": 16468,
+      "one_violation": 3243,
+      "sources": 1340,
+      "verified": 19099
+    }
+  },
+  "release_sources": 1340,
+  "sources": 1340,
+  "uncompressed_hash": "3fbe9b26a644e7fb1848415face4767f54d3a3fa7a5adf89dc5c447ed3865887",
+  "verified": 49739
+}

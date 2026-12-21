@@ -1,5 +1,7 @@
 # SketchBench
 
+[P0 未求解案例生成与独立复核](P0.md) · [验收统计](reports/p0.json)
+
 [原始构型残差、外部假设与秩分析](RESIDUALS.md) · [矩形对照实验](rectangle_probe.py)
 
 [引用与镜像轴复核](REFERENCES.md) · [专项统计](reports/references.json) · 运行 `python references.py` 复核原始分片。
