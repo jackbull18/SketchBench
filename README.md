@@ -1,5 +1,7 @@
 # SketchBench
 
+[完整管线与分阶段复现](WORKFLOW.md) · [统一入口](pipeline.py)
+
 [P0 到 2D Replay 转换与预检](REPLAY_PREFLIGHT.md)
 
 [P0 未求解案例生成与独立复核](P0.md) · [验收统计](reports/p0.json)
