@@ -1,5 +1,7 @@
 # SketchBench
 
+[单目标结构去重与分层筛选](SCREENING.md) · [筛选脚本](screen_cases.py)
+
 [全库分片转换](FULL.md) · [全库入口](full_replay.py)
 
 [完整管线与分阶段复现](WORKFLOW.md) · [统一入口](pipeline.py)
